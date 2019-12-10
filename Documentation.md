@@ -2,17 +2,22 @@
 
 # API Documentation
 
-The flic2lib.framework for iOS contains 2 interfaces, FLICManager and FLICButton. Each interface has one delegate protocol that must be implemented, FLICManagerDelegate and FLICButtonDelegate, respectively.
+The *flic2lib.framework* for iOS contains 2 interfaces, *FLICManager* and *FLICButton*. Each interface has one delegate protocol that must be implemented, *FLICManagerDelegate* and *FLICButtonDelegate*, respectively.
 
 For enum declarations, please scroll to the bottom.
 
-### FLICButton
+## FLICButton
+
+An instance of this class represents a physical Flic 2 button.
+
+### Properties
+
 
 ```objc
 @property(readonly, nonatomic, strong, nonnull) NSUUID *identifier;
 ```
 
-This identifier is guaranteed to be the same for each Flic paired to a particular iOS device. Thus it can be used to identify a Flic within an app. However, If you need to identify Flics cross different apps on different iOS devices, then you should have look at the either uuid, serialNumber, or bluetoothAddress.
+&nbsp;&nbsp;&nbsp;&nbsp;This identifier is guaranteed to be the same for each Flic paired to a particular iOS device. Thus it can be used to identify a Flic within an app. However, If you need to identify Flics cross different apps on different iOS devices, then you should have look at the either uuid, serialNumber, or bluetoothAddress.
 
 ***
 
@@ -20,7 +25,7 @@ This identifier is guaranteed to be the same for each Flic paired to a particula
 @property(weak, nonatomic, nullable) id<FLICButtonDelegate> delegate;
 ```
 
-The delegate that will receive events related to this particular Flic. You can either set this delegate manually for each button, or let the manager do so automatically using the buttonDelegate as default.
+&nbsp;&nbsp;&nbsp;&nbsp;The delegate that will receive events related to this particular Flic. You can either set this delegate manually for each button, or let the manager do so automatically using the buttonDelegate as default.
 
 ***
 
@@ -28,7 +33,7 @@ The delegate that will receive events related to this particular Flic. You can e
 @property(nonatomic, readonly, strong, nullable) NSString *name;
 ```
 
-The bluetooth advertisement name of the Flic. This will be the same name that is shown by iOS it its bluetooth settings.
+&nbsp;&nbsp;&nbsp;&nbsp;The bluetooth advertisement name of the Flic. This will be the same name that is shown by iOS it its bluetooth settings.
 
 ***
 
@@ -36,7 +41,7 @@ The bluetooth advertisement name of the Flic. This will be the same name that is
 @property(nonatomic, readwrite, strong, nullable) NSString *nickname;
 ```
 
-With this property you can read out the display name that the user may change in for example the Flic app. This value can also be changed from third party apps integrating this framework. The purpose of this is to provide more human readable name that the user can use to identify its Flic's across apps. For example "Kitchen Flic" or "Bedroom Lights".
+&nbsp;&nbsp;&nbsp;&nbsp;With this property you can read out the display name that the user may change in for example the Flic app. This value can also be changed from third party apps integrating this framework. The purpose of this is to provide more human readable name that the user can use to identify its Flic's across apps. For example "Kitchen Flic" or "Bedroom Lights".
 
 ***
 
@@ -44,7 +49,7 @@ With this property you can read out the display name that the user may change in
 @property(nonatomic, readonly, strong, nonnull) NSString *bluetoothAddress;
 ```
 
-The bluetooth address of the Flic. This will be a string representation of a 49 bit long address. Example: "00:80:e4:da:12:34:56"
+&nbsp;&nbsp;&nbsp;&nbsp;The bluetooth address of the Flic. This will be a string representation of a 49 bit long address. Example: "00:80:e4:da:12:34:56"
 
 ***
 
@@ -52,7 +57,7 @@ The bluetooth address of the Flic. This will be a string representation of a 49 
 @property(nonatomic, readonly, strong, nonnull) NSString *uuid;
 ```
 
-This is a unique identifier string that best used to identify a Flic. This is for example used to identify Flics on all our API endpoints.
+&nbsp;&nbsp;&nbsp;&nbsp;This is a unique identifier string that best used to identify a Flic. This is for example used to identify Flics on all our API endpoints.
 
 ***
 
@@ -60,7 +65,7 @@ This is a unique identifier string that best used to identify a Flic. This is fo
 @property(nonatomic, readonly, strong, nonnull) NSString *serialNumber;
 ```
 
-The serial number is a production identifier that is printed on the backside of the Flic inside the battery hatch. This serves no other purpose than allowing a user to identify a button by manually looking at it. Can be useful in some cases.
+&nbsp;&nbsp;&nbsp;&nbsp;The serial number is a production identifier that is printed on the backside of the Flic inside the battery hatch. This serves no other purpose than allowing a user to identify a button by manually looking at it. Can be useful in some cases.
 
 ***
 
@@ -68,7 +73,7 @@ The serial number is a production identifier that is printed on the backside of 
 @property(nonatomic, readwrite) FLICButtonTriggerMode triggerMode;
 ```
 
-Use this proberty to let the flic2lib know what type of click events you are interested it. By default you will get Click, Double Click and Hold events. However, if you for eample are only interested in Click events then you can set this property to FLICButtonTriggerModeClick. Doing so will allow the flic2lib to deliver the events quicker since it can now ignore Double Click and Hold.
+&nbsp;&nbsp;&nbsp;&nbsp;Use this proberty to let the flic2lib know what type of click events you are interested it. By default you will get Click, Double Click and Hold events. However, if you for eample are only interested in Click events then you can set this property to FLICButtonTriggerModeClick. Doing so will allow the flic2lib to deliver the events quicker since it can now ignore Double Click and Hold.
 
 ***
 
@@ -76,7 +81,7 @@ Use this proberty to let the flic2lib know what type of click events you are int
 @property(nonatomic, readonly) FLICButtonState state;
 ```
 
-Lets you know if the Flic is Connected, Disconnected, Connecting, or Disconnecting.
+&nbsp;&nbsp;&nbsp;&nbsp;Lets you know if the Flic is Connected, Disconnected, Connecting, or Disconnecting.
 
 ***
 
@@ -84,7 +89,7 @@ Lets you know if the Flic is Connected, Disconnected, Connecting, or Disconnecti
 @property(nonatomic, readonly) uint32_t pressCount;
 ```
 
-The number of times the Flic has been clicked since last time it booted.
+&nbsp;&nbsp;&nbsp;&nbsp;The number of times the Flic has been clicked since last time it booted.
 
 ***
 
@@ -92,7 +97,7 @@ The number of times the Flic has been clicked since last time it booted.
 @property(nonatomic, readonly) uint32_t firmwareRevision;
 ```
 
-The revision of the firmware currently running on the Flic.
+&nbsp;&nbsp;&nbsp;&nbsp;The revision of the firmware currently running on the Flic.
 
 ***
 
@@ -100,7 +105,7 @@ The revision of the firmware currently running on the Flic.
 @property(nonatomic, readonly) BOOL isReady;
 ```
 
-When a Flic connects it will go through a quick cryptographic verification to ensure that it is both a genuine Flic and that it is the correct Flic. Once this is completed this property will be set to YES and it is not until after that that you will start receiving click events (if any). As soon as the button disconnects this will be set to NO again.
+&nbsp;&nbsp;&nbsp;&nbsp;When a Flic connects it will go through a quick cryptographic verification to ensure that it is both a genuine Flic and that it is the correct Flic. Once this is completed this property will be set to YES and it is not until after that that you will start receiving click events (if any). As soon as the button disconnects this will be set to NO again.
 
 ***
 
@@ -108,6 +113,399 @@ When a Flic connects it will go through a quick cryptographic verification to en
 @property(nonatomic, readonly) uint32_t batterylevel;
 ```
 
-This will be the last know battery sample taken on the Flic. To convert this sample into voltage you can use the following formula: `float voltage = ((batterylevel * 3.6) / 1024);` It is a good idea to consider changing the battery once the voltage goes below 2.65V.
+&nbsp;&nbsp;&nbsp;&nbsp;This will be the last know battery sample taken on the Flic. To convert this sample into voltage you can use the following formula: `float voltage = ((batterylevel * 3.6) / 1024);`
+
+&nbsp;&nbsp;&nbsp;&nbsp;It is a good idea to consider changing the battery once the voltage goes below 2.65V.
 
 ***
+
+### Methods
+
+```objc
+- (void)connect;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;Attempts to connect the Flic. If the Flic is not available, due to either being out of range or not advertising, then it will be connected once it becomes available as this call does not time out. This is often called a pending connection. It can be canceled by calling disconnect.
+
+***
+
+```objc
+- (void)disconnect;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;Disconnect a currently connected Flic or cancel a pending connection.
+
+***
+
+## FLICButtonDelegate
+
+The delegate of a *FLICButton* instance must adopt the *FLICButtonDelegate* protocol.
+
+### Required Methods
+
+
+```objc
+- (void)buttonDidConnect:(FLICButton *)button;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+
+&nbsp;&nbsp;&nbsp;&nbsp;This method is called every time the Flic establishes a new bluetooth connection. Keep in mind that you also have to wait for the buttonIsReady: before the Flic is ready to be used.
+
+***
+
+```objc
+- (void)buttonIsReady:(FLICButton *)button;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+
+&nbsp;&nbsp;&nbsp;&nbsp;This method is called after each connection once the Flic has been cryptographically verified. You will not receive any click events before this is called.
+
+***
+
+```objc
+- (void)button:(FLICButton *)button didDisconnectWithError:(NSError * _Nullable)error;
+```
+
+button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+error &nbsp;&nbsp;&nbsp;&nbsp;This error lets you know the reason for the disconnect. An error does not necessarily mean that something went wrong.
+
+&nbsp;&nbsp;&nbsp;&nbsp;This method is called every time the bluetooth link with the Flic is lost. This can occur for several different reasons. The most common would be that the iOS device and the Flic is no longer within range of each other.
+
+***
+
+```objc
+- (void)button:(FLICButton *)button didFailToConnectWithError:(NSError * _Nullable)error;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+* error &nbsp;&nbsp;&nbsp;&nbsp;This error ...
+
+&nbsp;&nbsp;&nbsp;&nbsp;This method is called when a connection attempt to a button fails. This indicates that something has gone wrong and that the pending connection will not be reset.
+
+***
+
+### Optional Methods
+
+
+```objc
+- (void)button:(FLICButton *)button didReceiveButtonDown:(BOOL)queued age:(NSInteger)age;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+* queued &nbsp;&nbsp;&nbsp;&nbsp;Whether the event is a queued event that happened before the Flic connected or if it is a real time event.
+* age &nbsp;&nbsp;&nbsp;&nbsp;If the event was queued, then this will let you know the age of the event rounded to the nearest second.
+
+&nbsp;&nbsp;&nbsp;&nbsp;The Flic registered a button down event.
+
+***
+
+
+```objc
+- (void)button:(FLICButton *)button didReceiveButtonUp:(BOOL)queued age:(NSInteger)age;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+* queued &nbsp;&nbsp;&nbsp;&nbsp;Whether the event is a queued event that happened before the Flic connected or if it is a real time event.
+* age &nbsp;&nbsp;&nbsp;&nbsp;If the event was queued, then this will let you know the age of the event rounded to the nearest second.
+
+&nbsp;&nbsp;&nbsp;&nbsp;The Flic registered a button up event.
+
+***
+
+
+```objc
+- (void)button:(FLICButton *)button didReceiveButtonClick:(BOOL)queued age:(NSInteger)age;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+* queued &nbsp;&nbsp;&nbsp;&nbsp;Whether the event is a queued event that happened before the Flic connected or if it is a real time event.
+* age &nbsp;&nbsp;&nbsp;&nbsp;If the event was queued, then this will let you know the age of the event rounded to the nearest second.
+
+&nbsp;&nbsp;&nbsp;&nbsp;The Flic registered a click event.
+
+***
+
+
+```objc
+- (void)button:(FLICButton *)button didReceiveButtonDoubleClick:(BOOL)queued age:(NSInteger)age;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+* queued &nbsp;&nbsp;&nbsp;&nbsp;Whether the event is a queued event that happened before the Flic connected or if it is a real time event.
+* age &nbsp;&nbsp;&nbsp;&nbsp;If the event was queued, then this will let you know the age of the event rounded to the nearest second.
+
+&nbsp;&nbsp;&nbsp;&nbsp;The Flic registered a double click event.
+
+***
+
+```objc
+- (void)button:(FLICButton *)button didReceiveButtonHold:(BOOL)queued age:(NSInteger)age;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+* queued &nbsp;&nbsp;&nbsp;&nbsp;Whether the event is a queued event that happened before the Flic connected or if it is a real time event.
+* age &nbsp;&nbsp;&nbsp;&nbsp;If the event was queued, then this will let you know the age of the event rounded to the nearest second.
+
+&nbsp;&nbsp;&nbsp;&nbsp;The Flic registered a hold event.
+
+***
+
+## FLICManager
+
+This inerface is intended to be used as a singleton. It keeps track of all the buttons that have been paired with this particular app and restores them on each application launch.
+
+### Properties
+
+```objc
+@property(weak, nonatomic, nullable) id<FLICManagerDelegate> delegate;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;The delegate that all the FLICManagerDelegate events will be sent to. Usually this is configured only once when the application is first launched, using the `configureWithDelegate:buttonDelegate:background:` method.
+
+***
+
+
+```objc
+@property(weak, nonatomic, nullable) id<FLICButtonDelegate> buttonDelegate;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;Once set, this delegate will automatically be set to every button instance on each application launch. This will also be assigned to new buttons that are discovered using the `scanForButtonsWithStateChangeHandler:completionHandler:` method. Using this delegate also ensures that the click events are delivered as fast as possible when an application is restored in the backrgound.
+
+***
+
+```objc
+@property(readonly) CBManagerState cbState;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;This is the manager state of Apple's CoreBluetooth framework. You will only be able to communicate with Flic buttons while the manager is in the CBManagerStatePoweredOn state.
+
+***
+
+### Methods
+
+```
++ (instancetype _Nullable)sharedManager;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;This class method return the singleton manager, assuming that it has been configured first using the `configureWithDelegate:buttonDelegate:background:` method first, otherwise nil is returned.
+
+***
+ 
+```
++ (instancetype _Nullable)configureWithDelegate:(id<FLICManagerDelegate> _Nullable)delegate
+                                 buttonDelegate:(id<FLICButtonDelegate> _Nullable)buttonDelegate
+                                     background:(BOOL)background;
+```
+
+* delegate &nbsp;&nbsp;&nbsp;&nbsp;The delegate to be used with the manager singleton.
+* buttonDelegate &nbsp;&nbsp;&nbsp;&nbsp;The delegate to be automatically assigned to each FLICButton instance.
+* background &nbsp;&nbsp;&nbsp;&nbsp;Whether or not you intend to use this application in the background.
+
+&nbsp;&nbsp;&nbsp;&nbsp;This configuration method must be called before the manager can be used. It is recommended that this is done as soon as possible after your application has launched in order to minimize the delay of any pending click events.
+
+
+***
+
+```objc
+- (NSArray<FLICButton *> *)buttons;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;This array will contain every button that is currently paired with this application. Each button will be added to the list after a call to `scanForButtonsWithStateChangeHandler:completionHandler:` has completed without error. It is important to know that you may not try to access this list until after the managerDidRestoreState: method has been sent to the manager delegate.
+
+***
+
+```objc
+- (void)forgetButton:(FLICButton *)button completion:(void (^)(NSUUID *uuid, NSError * _Nullable error))completion;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The button that you wish to delete from the manager.
+* completion &nbsp;&nbsp;&nbsp;&nbsp;This returns the identifier of the button instance that was just removed along with an error, if needed.
+
+&nbsp;&nbsp;&nbsp;&nbsp;This will delete this button from the manager. After a successful call to this method you will no longer be able to communicate with the associated Flic button usless you pair it again using the `scanForButtonsWithStateChangeHandler:completionHandler:`. On completion, the button will no longer be included in the manager's buttons array.
+
+***
+
+```objc
+- (void)scanForButtonsWithStateChangeHandler:(void (^)(FLICButtonScannerStatusEvent event))stateHandler
+                                  completion:(void (^)(FLICButton *button, NSError * _Nullable error))completion;
+```
+
+* stateHandler &nbsp;&nbsp;&nbsp;&nbsp;This handler returns status events that lets you know what the scanner is currently doing. The purpose of this handler is to provide a predefined states where you may update your application UI.
+* completion &nbsp;&nbsp;&nbsp;&nbsp;The completion handler will always run and if successful it will return a new FLICButton instance, otherwise it will provide you with an error.
+
+This method lets you add new Flic buttons to the manager. The scan flow is automated and the stateHandler will let you know what information you should provide to your application end user.
+
+***
+
+```objc
+- (void)stopScan;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;Cancel an ongoing button scan. This will result in a scan completion with an error.
+
+***
+
+## FLICManagerDelegate
+
+The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* protocol.
+
+### Required Methods
+
+```objc
+- (void)managerDidRestoreState:(FLICManager *)manager;
+```
+
+* manager &nbsp;&nbsp;&nbsp;&nbsp;The manager instance that the event originates from. Since this is intended to be used as a singleton, there should only ever be one manager instance.
+
+&nbsp;&nbsp;&nbsp;&nbsp;This is callad once the manager has been restored. This means that all the FLICButton instances from your previous session are restored as well. After this method has been called you may start using the manager and communicate with the Flic buttons. This method will only be called once on each application launch.
+
+
+***
+
+```objc
+- (void)manager:(FLICManager *)manager didUpdateBluetoothState:(CBManagerState)state;
+```
+
+* manager &nbsp;&nbsp;&nbsp;&nbsp;The manager instance that the event originates from. Since this is intended to be used as a singleton, there should only ever be one manager instance.
+* state The bluetooth state of Apple's CoreBluetooth framework.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Each time the blutooth state changes on the iOS device, this method will be called. It will also be called at least one time after the manager has been configured.
+
+***
+
+## Constants
+
+* FLICErrorDomain
+* FLICButtonScannerErrorDomain
+
+## Enums
+
+### FLICButtonScannerErrorCode
+
+Represents the diffrent error codes that can be genetared while scanning and pairing new Flics.
+
+* FLICButtonScannerErrorCodeUnknown
+* FLICButtonScannerErrorCodeBluetoothNotActivated
+* FLICButtonScannerErrorCodeNoPublicButtonDiscovered
+* FLICButtonScannerErrorCodeBLEPairingFailedPreviousPairingAlreadyExisting
+* FLICButtonScannerErrorCodeBLEPairingFailedUserCanceled
+* FLICButtonScannerErrorCodeBLEPairingFailedUnknownReason
+* FLICButtonScannerErrorCodeAppCredentialsDontMatch
+* FLICButtonScannerErrorCodeUserCanceled
+* FLICButtonScannerErrorCodeInvalidBluetoothAddress
+* FLICButtonScannerErrorCodeGenuineCheckFailed
+* FLICButtonScannerErrorCodeAlreadyConnectedToAnotherDevice
+* FLICButtonScannerErrorCodeTooManyApps
+* FLICButtonScannerErrorCodeCouldNotSetBluetoothNotify
+* FLICButtonScannerErrorCodeCouldNotDiscoverBluetoothServices
+* FLICButtonScannerErrorCodeButtonDisconnectedDuringVerification
+* FLICButtonScannerErrorCodeConnectionTimeout
+* FLICButtonScannerErrorCodeFailedToEstablish
+* FLICButtonScannerErrorCodeConnectionLimitReached
+* FLICButtonScannerErrorCodeInvalidVerifier
+* FLICButtonScannerErrorCodeNotInPublicMode
+
+***
+
+### FLICButtonScannerStatusEvent
+
+While the scanner is running, it will send staus events to let you know what it is doing. These enums represents those events.
+
+* FLICButtonScannerStatusEventDiscovered
+	
+	``A public Flic has been discovered and a connection attempt will now be made.``
+
+* FLICButtonScannerStatusEventConnected
+	
+	``The Flic was sucessfully bluetooth connected.``
+
+* FLICButtonScannerStatusEventVerified
+	
+	``The Flic has been verified and unlocked for this app. The Flic will soon be delivered in the assigned completion handler.``
+	
+* FLICButtonScannerStatusEventVerificationFailed
+	
+	``The Flic could not be verified. The completion handler will soon run to let you know what the error was.``
+
+***
+
+### FLICError
+
+These enums represents the different error codes that can be sent from flic2lib, excluding the button scanner which has its own set of error codes.
+
+* FLICErrorUnknown
+* FLICErrorNotConfigured
+* FLICErrorCouldNotDiscoverBluetoothServices
+* FLICErrorVerificationSignatureMismatch
+* FLICErrorInvalidUuid
+* FLICErrorAppCredentialsDontMatch
+* FLICErrorInvalidBluetoothAddress
+* FLICErrorGenuineCheckFailed
+* FLICErrorTooManyApps
+
+***
+
+### FLICButtonState
+
+The different states that a Flic can be in at any given time.
+
+* FLICButtonStateDisconnected
+* FLICButtonStateConnecting
+* FLICButtonStateConnected
+* FLICButtonStateDisconnecting
+
+### FLICButtonTriggerMode
+
+The different trigger modes that you can configure the Flic button to use.
+
+* FLICButtonTriggerModeClickAndHold
+	
+	```
+	Used to distinguish between only click and hold.
+	
+	Click will be fired when the button is released if it was pressed for maximum 1 second. Otherwise, hold will be fired 1 second after the button was pressed. Click will then not be fired upon release.
+	Since this option will only distinguish between click and hold it does not have to take double click into consideration.
+	This means that the click event can be sent immediately on button release rather than to wait for a possible double click.
+	
+	Note: this will be the default behavior.
+	```
+
+* FLICButtonTriggerModeClickAndDoubleClick
+	
+	```
+	Used to distinguish between only single click and double click.
+	
+	Double click will be registered if the time between two button down events was at most 0.5 seconds.
+	The double click event will then be fired upon button release.
+	
+	If the time was more than 0.5 seconds, a single click event will be fired; either directly upon button release if the button was down for more than 0.5 seconds, or after 0.5 seconds if the button was down for less than 0.5 seconds.
+	```
+
+* FLICButtonTriggerModeClickAndDoubleClickAndHold
+	
+	```
+	Used to distinguish between single click, double click and hold.
+	
+	If the time between the first button down and button up event was more than 1 second, a hold event will be fired.
+	Else, double click will be fired if the time between two button down events was at most 0.5 seconds.
+	The double click event will then be fired upon button release.
+	
+	If the time was more than 0.5 seconds, a single click event will be fired; either directly upon button release if the button was down for more than 0.5 seconds, or after 0.5 seconds if the button was down for less than 0.5 seconds.
+	
+	Note: Three fast consecutive clicks means one double click and then one single click. Four fast consecutive clicks means two double clicks.
+	```
+
+* FLICButtonTriggerModeClick
+	
+	```
+	This mode will only send click and the event will be sent directly on buttonDown.
+	This will be the same as listening for buttonDown.
+	
+	Note: This is optimal if your application requires the lowest latency possible.
+	```
+
+***
+
+
