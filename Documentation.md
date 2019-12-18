@@ -119,6 +119,14 @@ An instance of this class represents a physical Flic 2 button.
 
 ***
 
+```objc
+@property(nonatomic, readonly) BOOL isUnpaired;
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;If this property is YES, then it means that this app's pairing with this specific Flic is no longer valid. This can for example occur if the Flic has been factory reset, or if the maximum number of pairings have been reached. In this case you will need to delete the button from the manager and then scan for it again.
+
+***
+
 ### Methods
 
 ```objc
@@ -180,7 +188,7 @@ error &nbsp;&nbsp;&nbsp;&nbsp;This error lets you know the reason for the discon
 ```
 
 * button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
-* error &nbsp;&nbsp;&nbsp;&nbsp;This error ...
+* error &nbsp;&nbsp;&nbsp;&nbsp;This error lets you know why the connection attempt failed.
 
 &nbsp;&nbsp;&nbsp;&nbsp;This method is called when a connection attempt to a button fails. This indicates that something has gone wrong and that the pending connection will not be reset.
 
@@ -249,6 +257,17 @@ error &nbsp;&nbsp;&nbsp;&nbsp;This error lets you know the reason for the discon
 * age &nbsp;&nbsp;&nbsp;&nbsp;If the event was queued, then this will let you know the age of the event rounded to the nearest second.
 
 &nbsp;&nbsp;&nbsp;&nbsp;The Flic registered a hold event.
+
+***
+
+```objc
+- (void)button:(FLICButton *)button didUnpairWithError:(NSError * _Nullable)error;
+```
+
+* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
+* error &nbsp;&nbsp;&nbsp;&nbsp;This will always be nil at this time.
+
+&nbsp;&nbsp;&nbsp;&nbsp;The app no longer has a valid pairing with the Flic button. The isUnpaired property will now be YES and all connection attempts made wil immediately fail. To fix this you need to delete the button from the manager and then re-scan it again.
 
 ***
 
@@ -369,7 +388,7 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 ```
 
 * manager &nbsp;&nbsp;&nbsp;&nbsp;The manager instance that the event originates from. Since this is intended to be used as a singleton, there should only ever be one manager instance.
-* state The bluetooth state of Apple's CoreBluetooth framework.
+* state &nbsp;&nbsp;&nbsp;&nbsp;The bluetooth state of Apple's CoreBluetooth framework.
 
 &nbsp;&nbsp;&nbsp;&nbsp;Each time the blutooth state changes on the iOS device, this method will be called. It will also be called at least one time after the manager has been configured.
 
@@ -378,7 +397,12 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 ## Constants
 
 * FLICErrorDomain
+
+	``com.shortcutlabs.flic2lib``
+
 * FLICButtonScannerErrorDomain
+
+	``com.shortcutlabs.flic2lib.buttonscanner``
 
 ## Enums
 
@@ -387,25 +411,84 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 Represents the diffrent error codes that can be genetared while scanning and pairing new Flics.
 
 * FLICButtonScannerErrorCodeUnknown
+
+	``The scan was unsuccessful due to an unknown reason.``
+ 
 * FLICButtonScannerErrorCodeBluetoothNotActivated
+
+	``The scan could not be started since bluetooth was not in the powered on state.``
+ 
 * FLICButtonScannerErrorCodeNoPublicButtonDiscovered
+
+	``No button within range of your brand was advertising in public mode within proximity.``
+ 
 * FLICButtonScannerErrorCodeBLEPairingFailedPreviousPairingAlreadyExisting
+
+	``The bluetooth pairing failed since the user already has paired this button before with this device. This is solved by removing the pairing from the iOS bluetooth pairing settings screen.``
+ 
 * FLICButtonScannerErrorCodeBLEPairingFailedUserCanceled
+
+	``The bluetooth pairing failed since the user pressed cancel on the pairing dialog.``
+ 
 * FLICButtonScannerErrorCodeBLEPairingFailedUnknownReason
+
+	``The bluetooth pairing failed since iOS decided to decline the request. It is unknown why or if this can happen.``
+ 
 * FLICButtonScannerErrorCodeAppCredentialsDontMatch
+
+	``Indicates that the button cannot be unlocked since it belongs to a different brand.``
+
 * FLICButtonScannerErrorCodeUserCanceled
+
+	``The scan was manually canceled using the stopScan method.``
+
 * FLICButtonScannerErrorCodeInvalidBluetoothAddress
+
+	``The Flic's certificate belongs to a different bluetooth address.``
+
 * FLICButtonScannerErrorCodeGenuineCheckFailed
+
+	``The framework was unable to pair with the Flic since it did not pass the authenticity check.``
+
 * FLICButtonScannerErrorCodeAlreadyConnectedToAnotherDevice
+
+	``The discovered Flic cannot be connected since it is currently connected to a different device.``
+
 * FLICButtonScannerErrorCodeTooManyApps
+
+	``The discovered Flic cannot be connected since the maximum number of simultanious app connections has been reached.``
+
 * FLICButtonScannerErrorCodeCouldNotSetBluetoothNotify
+
+	``A bluetooth specific error. The framework was unable to establish a connection to the Flic peripheral.``
+
 * FLICButtonScannerErrorCodeCouldNotDiscoverBluetoothServices
+
+	``A bluetooth specific error. The framework was unable to establish a connection to the Flic peripheral.``
+
 * FLICButtonScannerErrorCodeButtonDisconnectedDuringVerification
+
+	``The bluetooth connection was dropped during the verification process.``
+
 * FLICButtonScannerErrorCodeConnectionTimeout
+
+	``The Flic peripheral did not connect in time.``
+
 * FLICButtonScannerErrorCodeFailedToEstablish
+
+	``The bluetooth connection failed.``
+
 * FLICButtonScannerErrorCodeConnectionLimitReached
+
+	``The iOS device reached the maximum number of allowed bluetooth peripherals.``
+
 * FLICButtonScannerErrorCodeInvalidVerifier
+
+	``The signature generated by the Flic button could not be verified.``
+
 * FLICButtonScannerErrorCodeNotInPublicMode
+
+	``The Flic button was no longer in public mode when the verification process ran.``
 
 ***
 
@@ -436,14 +519,37 @@ While the scanner is running, it will send staus events to let you know what it 
 These enums represents the different error codes that can be sent from flic2lib, excluding the button scanner which has its own set of error codes.
 
 * FLICErrorUnknown
+
+	``An unknown error has occurred.``
+
 * FLICErrorNotConfigured
+
+	``You are trying to use the manager while it has not been configured yet.``
+
 * FLICErrorCouldNotDiscoverBluetoothServices
+
+	``A bluetooth specific error code. This means that something went wrong while the phone tried to establish a connection with the Flic peripheral.``
+
 * FLICErrorVerificationSignatureMismatch
+
+	``The framework was unable to verify the cryptographic signature from the Flic while setting up a session.``
+
 * FLICErrorInvalidUuid
-* FLICErrorAppCredentialsDontMatch
-* FLICErrorInvalidBluetoothAddress
+
+	``The UUID of a button is not correct.``
+
 * FLICErrorGenuineCheckFailed
+
+	``While establishing a connection with the Flic the framework was unable to verify the authenticity of the button.``
+
 * FLICErrorTooManyApps
+
+	``The app was unable to establish a connection with the Flic button because it already had a connection with too many apps on this particular phone.``
+
+* FLICErrorUnpaired
+
+	``The pairing on the Flic button has been lost so the app's pairing data is no longer valid. This typically happens if the Flic is factory reset.``
+
 
 ***
 
@@ -452,9 +558,21 @@ These enums represents the different error codes that can be sent from flic2lib,
 The different states that a Flic can be in at any given time.
 
 * FLICButtonStateDisconnected
+
+	``The Flic is currently disconnected and a pending connection is not set. The Flic will not connect again unless you manually call the connect method.``
+
 * FLICButtonStateConnecting
+
+	``The Flic is currently disconnected, but a pending connection is set. The Flic will automatically connect again as soon as it becomes available.``
+
 * FLICButtonStateConnected
+
+	``The Flic currently has a bluetooth connection with the phone. This does not necessarily mean that it has been verified. Please listen for the isReady event, or read the isReady property, for that information.``
+
 * FLICButtonStateDisconnecting
+
+	``The Flic is currently connected, but is attempting to disconnect. Typically this state will only occur for very short periods of time before either switching to the connecting or disconnected state again.``
+
 
 ### FLICButtonTriggerMode
 
