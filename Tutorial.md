@@ -8,14 +8,16 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 
 1. Import the <code>flic2lib.framework</code> file to your project, either by drag-and-dropping the framework file into the project browser, or by manually adding it under `Settings` -&gt; `General` -&gt; `Frameworks, Libraries, and Embedded Content`.
 	
-	Make sure that <code>flic2lib.framework</code> is listed as *Embed Without Signing*: (TODO: SHOULD BE Embed Without Signing)
+	Make sure that <code>flic2lib.framework</code> is listed as *Embed Without Signing*:
 	
-	![Libraries and Embedded Content](https://user-images.githubusercontent.com/2717016/70518153-26ba0600-1b3a-11ea-9eb7-f866d24b63c6.png)
+	![Libraries and Embedded Content](https://user-images.githubusercontent.com/2717016/70998102-cf3a0e00-20d6-11ea-8885-fbcecc95d54a.png)
 
 2. Under `Project Settings` -&gt; `Build Settings`, set the flag `Allow Non-modular includes in Framework Modules` to **Yes**:
 	
 	![Allow non Modular](https://user-images.githubusercontent.com/2717016/70518151-26216f80-1b3a-11ea-8b05-4f61a58e5ce1.png)
-3. In your project settings, check the `Uses Bluetooth LE accessories` option under `Background Modes` in the `Signing & Capabilities` tab. If you can't see the options for `Background Modes` then you need to add that capability by pressing **+** in the top left corner of that view.
+3. In your project settings, check the `Uses Bluetooth LE accessories` option under `Background Modes` in the `Signing & Capabilities` tab.
+	
+	*Note:* If you can't see the options for `Background Modes` then you need to add that capability by pressing **+** in the top left corner of that view.
 	
 	Checking this option will let iOS know that we want permission to communicate with Flic buttons while the application is in the background.
 	
@@ -30,7 +32,9 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	
 	![Plist Values](https://user-images.githubusercontent.com/2717016/70518156-27529c80-1b3a-11ea-86b1-65f75c705d66.png)
 
-## Code
+
+
+## Objective-C Code
 
 1. Import `flic2lib/flic2lib.h` wherever it suits your application the best. In this case we will just add it to the view controller implementation file. We also went ahead and added both of the Button and Manager delegate protocols.
 	
@@ -54,9 +58,9 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	}
 	```
 
-3. Now that the manager is configured we can go ahead and discover our first Flic by starting a scan. You will most likely only want the scan start on some sort of user interaction. In this example we have created a UI button that is tied to the IBAction `startScan`.
+3. Now that the manager is configured we can go ahead and discover our first Flic by starting a scan. You will most likely only want the scan to start on some sort of user interaction. In this example we have created a UI button that is tied to the IBAction `startScan`.
 	
-	The manager has an integrated scan wizard that takes care of Flic discovery and pairing. When starting a scan need to assign two handlers, one event handler, and one completion handler. The event handler is meant as a way to provide information on what is going on and it is a good idea to update the app UI on those events. The completion handler will always run regardless if a button was found or not.
+	The manager has an integrated scan wizard that takes care of Flic discovery and pairing. When starting a scan we need to create two handlers, one event handler, and one completion handler. The event handler is meant as a way to provide information on what is going on and it is a good idea to update the app UI on those events. The completion handler will always run regardless if a button was found or not.
 	
 	```objc
 	- (IBAction)startScan:(id)sender;
@@ -107,7 +111,7 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	}
 	```
 
-5. Here I am also adding some log printing on the button delegate methods:
+5. Let's add some log printing as well to verify that everything is working:
 	
 	```objc
 	- (void)buttonDidConnect:(FLICButton *)button;
@@ -127,3 +131,5 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	```
 
 That's it!
+
+***
