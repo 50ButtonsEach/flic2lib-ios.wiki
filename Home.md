@@ -2,7 +2,7 @@
 
 ## Welcome to the flic2lib-ios wiki!
 
-Here you will find all the resources needed in order to implement Flic 2 support into your iOS app:
+Have a look at our Wiki pages for further information: 
 
 * [Tutorial](https://github.com/50ButtonsEach/flic2lib-ios/wiki/Tutorial)
 
@@ -14,5 +14,8 @@ Here you will find all the resources needed in order to implement Flic 2 support
 
 * [Simulator Support](https://github.com/50ButtonsEach/flic2lib-ios/wiki/Simulator-Support)
 
-	If needed, follow this tutorial on how to run flic2lib in the iOS Simulator
+	If needed, follow this tutorial on how to run flic2lib in the iOS Simulator.
 
+* [OS Version Compatibility](https://github.com/50ButtonsEach/flic2lib-ios/wiki/OS-Compatibility)
+
+	Deployment information.
