@@ -73,7 +73,7 @@ An instance of this class represents a physical Flic 2 button.
 @property(nonatomic, readwrite) FLICButtonTriggerMode triggerMode;
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;Use this proberty to let the flic2lib know what type of click events you are interested it. By default you will get Click, Double Click and Hold events. However, if you for eample are only interested in Click events then you can set this property to FLICButtonTriggerModeClick. Doing so will allow the flic2lib to deliver the events quicker since it can now ignore Double Click and Hold.
+&nbsp;&nbsp;&nbsp;&nbsp;Use this property to let the flic2lib know what type of click events you are interested it. By default you will get Click, Double Click and Hold events. However, if you for example are only interested in Click events then you can set this property to FLICButtonTriggerModeClick. Doing so will allow the flic2lib to deliver the events quicker since it can now ignore Double Click and Hold.
 
 ***
 
@@ -267,13 +267,13 @@ error &nbsp;&nbsp;&nbsp;&nbsp;This error lets you know the reason for the discon
 * button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
 * error &nbsp;&nbsp;&nbsp;&nbsp;This will always be nil at this time.
 
-&nbsp;&nbsp;&nbsp;&nbsp;The app no longer has a valid pairing with the Flic button. The isUnpaired property will now be YES and all connection attempts made wil immediately fail. To fix this you need to delete the button from the manager and then re-scan it again.
+&nbsp;&nbsp;&nbsp;&nbsp;The app no longer has a valid pairing with the Flic button. The isUnpaired property will now be YES and all connection attempts made will immediately fail. To fix this you need to delete the button from the manager and then re-scan it again.
 
 ***
 
 ## FLICManager
 
-This inerface is intended to be used as a singleton. It keeps track of all the buttons that have been paired with this particular app and restores them on each application launch.
+This interface is intended to be used as a singleton. It keeps track of all the buttons that have been paired with this particular app and restores them on each application launch.
 
 ### Properties
 
@@ -290,7 +290,7 @@ This inerface is intended to be used as a singleton. It keeps track of all the b
 @property(weak, nonatomic, nullable) id<FLICButtonDelegate> buttonDelegate;
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;Once set, this delegate will automatically be set to every button instance on each application launch. This will also be assigned to new buttons that are discovered using the `scanForButtonsWithStateChangeHandler:completionHandler:` method. Using this delegate also ensures that the click events are delivered as fast as possible when an application is restored in the backrgound.
+&nbsp;&nbsp;&nbsp;&nbsp;Once set, this delegate will automatically be set to every button instance on each application launch. This will also be assigned to new buttons that are discovered using the `scanForButtonsWithStateChangeHandler:completionHandler:` method. Using this delegate also ensures that the click events are delivered as fast as possible when an application is restored in the background.
 
 ***
 
@@ -342,7 +342,7 @@ This inerface is intended to be used as a singleton. It keeps track of all the b
 * button &nbsp;&nbsp;&nbsp;&nbsp;The button that you wish to delete from the manager.
 * completion &nbsp;&nbsp;&nbsp;&nbsp;This returns the identifier of the button instance that was just removed along with an error, if needed.
 
-&nbsp;&nbsp;&nbsp;&nbsp;This will delete this button from the manager. After a successful call to this method you will no longer be able to communicate with the associated Flic button usless you pair it again using the `scanForButtonsWithStateChangeHandler:completionHandler:`. On completion, the button will no longer be included in the manager's buttons array.
+&nbsp;&nbsp;&nbsp;&nbsp;This will delete this button from the manager. After a successful call to this method you will no longer be able to communicate with the associated Flic button unless you pair it again using the `scanForButtonsWithStateChangeHandler:completionHandler:`. On completion, the button will no longer be included in the manager's buttons array.
 
 ***
 
@@ -378,7 +378,7 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 
 * manager &nbsp;&nbsp;&nbsp;&nbsp;The manager instance that the event originates from. Since this is intended to be used as a singleton, there should only ever be one manager instance.
 
-&nbsp;&nbsp;&nbsp;&nbsp;This is callad once the manager has been restored. This means that all the FLICButton instances from your previous session are restored as well. After this method has been called you may start using the manager and communicate with the Flic buttons. This method will only be called once on each application launch.
+&nbsp;&nbsp;&nbsp;&nbsp;This is called once the manager has been restored. This means that all the FLICButton instances from your previous session are restored as well. After this method has been called you may start using the manager and communicate with the Flic buttons. This method will only be called once on each application launch.
 
 
 ***
@@ -390,7 +390,7 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 * manager &nbsp;&nbsp;&nbsp;&nbsp;The manager instance that the event originates from. Since this is intended to be used as a singleton, there should only ever be one manager instance.
 * state &nbsp;&nbsp;&nbsp;&nbsp;The bluetooth state of Apple's CoreBluetooth framework.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Each time the blutooth state changes on the iOS device, this method will be called. It will also be called at least one time after the manager has been configured.
+&nbsp;&nbsp;&nbsp;&nbsp;Each time the bluetooth state changes on the iOS device, this method will be called. It will also be called at least one time after the manager has been configured.
 
 ***
 
@@ -408,7 +408,7 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 
 ### FLICButtonScannerErrorCode
 
-Represents the diffrent error codes that can be genetared while scanning and pairing new Flics.
+Represents the different error codes that can be generated while scanning and pairing new Flics.
 
 * FLICButtonScannerErrorCodeUnknown
 
@@ -420,7 +420,7 @@ Represents the diffrent error codes that can be genetared while scanning and pai
  
 * FLICButtonScannerErrorCodeNoPublicButtonDiscovered
 
-	``No button within range of your brand was advertising in public mode within proximity.``
+	``No button was advertising in public mode within proximity.``
  
 * FLICButtonScannerErrorCodeBLEPairingFailedPreviousPairingAlreadyExisting
 
@@ -456,7 +456,7 @@ Represents the diffrent error codes that can be genetared while scanning and pai
 
 * FLICButtonScannerErrorCodeTooManyApps
 
-	``The discovered Flic cannot be connected since the maximum number of simultanious app connections has been reached.``
+	``The discovered Flic cannot be connected since the maximum number of simultaneous app connections has been reached.``
 
 * FLICButtonScannerErrorCodeCouldNotSetBluetoothNotify
 
@@ -494,7 +494,7 @@ Represents the diffrent error codes that can be genetared while scanning and pai
 
 ### FLICButtonScannerStatusEvent
 
-While the scanner is running, it will send staus events to let you know what it is doing. These enums represents those events.
+While the scanner is running, it will send a status events to let you know what it is doing. These enums represents those events.
 
 * FLICButtonScannerStatusEventDiscovered
 	
@@ -502,7 +502,7 @@ While the scanner is running, it will send staus events to let you know what it 
 
 * FLICButtonScannerStatusEventConnected
 	
-	``The Flic was sucessfully bluetooth connected.``
+	``The Flic was successfully bluetooth connected.``
 
 * FLICButtonScannerStatusEventVerified
 	
