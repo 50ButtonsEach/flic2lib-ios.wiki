@@ -8,9 +8,9 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 
 1. Import the <code>flic2lib.framework</code> file to your project, either by drag-and-dropping the framework file into the project browser, or by manually adding it under `Settings` -&gt; `General` -&gt; `Frameworks, Libraries, and Embedded Content`.
 	
-	Make sure that <code>flic2lib.framework</code> is listed as *Embed Without Signing*:
+	Make sure that <code>flic2lib.framework</code> is listed as *Embed & Sign*:
 	
-	![Libraries and Embedded Content](https://user-images.githubusercontent.com/2717016/70998102-cf3a0e00-20d6-11ea-8885-fbcecc95d54a.png)
+	![Libraries and Embedded Content](https://user-images.githubusercontent.com/2717016/71967618-e666aa00-3203-11ea-857a-c6969360a558.png)
 
 2. Under `Project Settings` -&gt; `Build Settings`, set the flag `Allow Non-modular includes in Framework Modules` to **Yes**:
 	
