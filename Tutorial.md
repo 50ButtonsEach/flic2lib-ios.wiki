@@ -32,7 +32,7 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	
 	![Plist Values](https://user-images.githubusercontent.com/2717016/70518156-27529c80-1b3a-11ea-86b1-65f75c705d66.png)
 
-
+5. _(Optional)_ If you wish to run the framework in the iOS simulator, please read the [Simulator Support](https://github.com/50ButtonsEach/flic2lib-ios/wiki/Simulator-Support) document.
 
 ## Objective-C Code
 
@@ -103,7 +103,7 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	```objc
 	- (void)managerDidRestoreState:(FLICManager *)manager;
 	{
-		// The mnager was restored and can now be used.
+		// The manager was restored and can now be used.
 		for (FLICButton *button in manager.buttons)
 		{
 			NSLog(@"Did restore Flic: %@", button.name);
@@ -111,7 +111,31 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	}
 	```
 
-5. Let's add some log printing as well to verify that everything is working:
+5. The `manager:didUpdateState:` is recommended in order to keep track of the state changes. Here you should handle the `FLICManagerStateUnsupported` state in case you intend to include the framework on devices with a deployment target lower than iOS 12. Please read the [OS Compatibility](https://github.com/50ButtonsEach/flic2lib-ios/wiki/OS-Compatibility) document if that is relevant to you.
+
+	```objc
+	- (void)manager:(FLICManager *)manager didUpdateState:(FLICManagerState)state;
+	{
+		switch (state)
+		{
+			case FLICManagerStatePoweredOn:
+				// Flic buttons can now be scanned and connected.
+				NSLog(@"Bluetooth is turned on");
+				break;
+			case FLICManagerStatePoweredOff:
+				// Bluetooth is not powered on.
+				NSLog(@"Bluetooth is turned off");
+				break;
+			case FLICManagerStateUnsupported:
+				// The framework can not run on this device.
+				NSLog(@"FLICManagerStateUnsupported");
+			default:
+				break;
+		}
+	}
+	```
+
+6. Let's add some log printing as well to verify that everything is working:
 	
 	```objc
 	- (void)buttonDidConnect:(FLICButton *)button;
