@@ -2,10 +2,14 @@
 
 # OS Compatibility
 
-The flic2lib.framework's Deployment Target (minimum OS version) is iOS 12.0.
+The `flic2lib.framework` only supports iOS 12 and above.
 
-If you intend to use this framework within an application that supports an older version of iOS then you will need to set the framework as `Optional` under the `Link Binary With Libraries` section of your project's **Build Phases**.
+However, to make it easier for developers, the framework's Deployment Target is set to iOS 9.0. This means that you will be able to load the framework without any issues on all devices that support iOS 9 and above. Slices for both arm64 and armv7 are included in the fat binary.
 
-After that you should make sure to wrap any call to the framework within an `if (@available(iOS 12, *))` statement.
+It was made like this so that developers would be able to add the framework to applications with lower deployment targets than iOS 12 without having to manually keep track of when it is safe to load and use.
+
+Instead, if you try to configure the `FLICManager` on a device that is not supported, then the manager state will immediately switch to `FLICManagerStateUnsupported`. So it will fail safely.
+
+It is recommended that you handle this case in the `manager:didUpdateSate:` callback.
 
 ***
