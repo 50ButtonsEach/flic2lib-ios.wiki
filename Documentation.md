@@ -41,7 +41,7 @@ An instance of this class represents a physical Flic 2 button.
 @property(nonatomic, readwrite, strong, nullable) NSString *nickname;
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;With this property you can read out the display name that the user may change in for example the Flic app. This value can also be changed from third party apps integrating this framework. The purpose of this is to provide more human readable name that the user can use to identify its Flic's across apps. For example "Kitchen Flic" or "Bedroom Lights".
+&nbsp;&nbsp;&nbsp;&nbsp;With this property you can read out the display name that the user may change in for example the Flic app. This value can also be changed from third party apps integrating this framework (including your app). The purpose of this is to provide more human readable name that the user can use to identify its Flic's across apps. For example "Kitchen Flic" or "Bedroom Lights". The nickname has a maximum length limit of 23 bytes. Keep in mind that this is the length in bytes, and not the number of UTF8 characters (which may be up to 4 bytes long). If you write anything longer than 23 bytes then the nickname will automatically be truncated to at most 23 bytes. When truncating the string, the framework will always cut between UTF8 character, so you don't have to worry about writing half an emoji, for example.
 
 ***
 
@@ -110,12 +110,10 @@ An instance of this class represents a physical Flic 2 button.
 ***
 
 ```objc
-@property(nonatomic, readonly) uint32_t batterylevel;
+@property(nonatomic, readonly) float batteryVoltage;
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;This will be the last know battery sample taken on the Flic. To convert this sample into voltage you can use the following formula: `float voltage = ((batterylevel * 3.6) / 1024);`
-
-&nbsp;&nbsp;&nbsp;&nbsp;It is a good idea to consider changing the battery once the voltage goes below 2.65V.
+&nbsp;&nbsp;&nbsp;&nbsp;This will be the last know battery sample taken on the Flic. If this value is 0 then you should assume that no sample has yet been taken. It is important to know that the voltage may fluctuate depending on many different factors, such as temperature and workload. For example, heavy usage of the LED will temporarily lower the voltage, but it is likely to recover shortly after. Therefore we do not recomend to exactly translate this value into a battery percentage, instead consider showing a "change the battery soon"-status in your app once the voltage goes below 2.65V.
 
 ***
 
@@ -295,10 +293,10 @@ This interface is intended to be used as a singleton. It keeps track of all the 
 ***
 
 ```objc
-@property(readonly) CBManagerState cbState;
+@property(readonly) FLICManagerState state;
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;This is the manager state of Apple's CoreBluetooth framework. You will only be able to communicate with Flic buttons while the manager is in the CBManagerStatePoweredOn state.
+&nbsp;&nbsp;&nbsp;&nbsp;This is the state of the Flic manager. This state closely resembles the CBManager state of Apple's CoreBluetooth framework. You will only be able to communicate with Flic buttons while the manager is in the FlicManagerStatePoweredOn state.
 
 ***
 
@@ -322,7 +320,7 @@ This interface is intended to be used as a singleton. It keeps track of all the 
 * buttonDelegate &nbsp;&nbsp;&nbsp;&nbsp;The delegate to be automatically assigned to each FLICButton instance.
 * background &nbsp;&nbsp;&nbsp;&nbsp;Whether or not you intend to use this application in the background.
 
-&nbsp;&nbsp;&nbsp;&nbsp;This configuration method must be called before the manager can be used. It is recommended that this is done as soon as possible after your application has launched in order to minimize the delay of any pending click events.
+&nbsp;&nbsp;&nbsp;&nbsp;This configuration method must be called before the manager can be used. It is recommended that this is done as soon as possible after your application has launched in order to minimize the delay of any pending click events. The flic2lib officially only support iOS 12 and up, however, to make it easier for the developer, the framework is built with a target of iOS 9 and contains slices for both arm64 and armv7. This means that you will be able to include, and load, the framework in apps that support iOS 9. However, if you try to configure the manager on a device running iOS 11, or below, then the manager state will switch to FLICManagerStateUnsupported. A good place to handle this would be in the manager:didUpdateSate: method.
 
 
 ***
@@ -342,19 +340,19 @@ This interface is intended to be used as a singleton. It keeps track of all the 
 * button &nbsp;&nbsp;&nbsp;&nbsp;The button that you wish to delete from the manager.
 * completion &nbsp;&nbsp;&nbsp;&nbsp;This returns the identifier of the button instance that was just removed along with an error, if needed.
 
-&nbsp;&nbsp;&nbsp;&nbsp;This will delete this button from the manager. After a successful call to this method you will no longer be able to communicate with the associated Flic button unless you pair it again using the `scanForButtonsWithStateChangeHandler:completionHandler:`. On completion, the button will no longer be included in the manager's buttons array.
+&nbsp;&nbsp;&nbsp;&nbsp;This will delete this button from the manager. After a successful call to this method you will no longer be able to communicate with the associated Flic button unless you pair it again using the scanForButtonsWithStateChangeHandler:completionHandler:. On completion, the button will no longer be included in the manager's buttons array. After a successful call to this method, you should discard of any references to that particular Flic button object. If you try to forget a button that is already forgotten, then you will get an error with the FLICErrorAlreadyForgotten code.
 
 ***
 
 ```objc
 - (void)scanForButtonsWithStateChangeHandler:(void (^)(FLICButtonScannerStatusEvent event))stateHandler
-                                  completion:(void (^)(FLICButton *button, NSError * _Nullable error))completion;
+                                  completion:(void (^)(FLICButton * _Nullable button, NSError * _Nullable error))completion;
 ```
 
 * stateHandler &nbsp;&nbsp;&nbsp;&nbsp;This handler returns status events that lets you know what the scanner is currently doing. The purpose of this handler is to provide a predefined states where you may update your application UI.
 * completion &nbsp;&nbsp;&nbsp;&nbsp;The completion handler will always run and if successful it will return a new FLICButton instance, otherwise it will provide you with an error.
 
-This method lets you add new Flic buttons to the manager. The scan flow is automated and the stateHandler will let you know what information you should provide to your application end user.
+&nbsp;&nbsp;&nbsp;&nbsp;This method lets you add new Flic buttons to the manager. The scan flow is automated and the stateHandler will let you know what information you should provide to your application end user. If you try to scan for buttons while running on an iOS version below the minimum requirement, then you will get an error with the FLICErrorUnsupportedOSVersion error code.
 
 ***
 
@@ -384,13 +382,13 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 ***
 
 ```objc
-- (void)manager:(FLICManager *)manager didUpdateBluetoothState:(CBManagerState)state;
+- (void)manager:(FLICManager *)manager didUpdateState:(FlicManagerState)state;
 ```
 
 * manager &nbsp;&nbsp;&nbsp;&nbsp;The manager instance that the event originates from. Since this is intended to be used as a singleton, there should only ever be one manager instance.
-* state &nbsp;&nbsp;&nbsp;&nbsp;The bluetooth state of Apple's CoreBluetooth framework.
+* state &nbsp;&nbsp;&nbsp;&nbsp;The state of the Flic manager singleton.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Each time the bluetooth state changes on the iOS device, this method will be called. It will also be called at least one time after the manager has been configured.
+&nbsp;&nbsp;&nbsp;&nbsp;Each time the state of the Flic manager changes, you will get this callback. Usually this is related to bluetooth state changes on the iOS device. It is also guaranteed to be called at least once after the manager has been configured.
 
 ***
 
@@ -405,6 +403,36 @@ The delegate of a *FLICManager* instance must adopt the *FLICManagerDelegate* pr
 	``com.shortcutlabs.flic2lib.buttonscanner``
 
 ## Enums
+
+### FLICManagerState
+
+Represents the the different states that a Flic manager can be in at any given time. These states are mostly translated values of Apple's CoreBluetooth CBManagerState enums.
+
+* FLICManagerStateUnknown
+
+	``State is unknown, update imminent.``
+
+* FLICManagerStateResetting
+
+	``The bluetooth connection with the system service was momentarily lost, update imminent.``
+
+* FLICManagerStateUnsupported
+
+	``The Flic manager can not be used on this platform.``
+
+* FLICManagerStateUnauthorized
+
+	``The application is not authorized to use Bluetooth Low Energy.``
+
+* FLICManagerStatePoweredOff
+
+	``Bluetooth is currently powered off.``
+
+* FLICManagerStatePoweredOn
+
+	``Bluetooth is currently powered on and available to use.``
+
+***
 
 ### FLICButtonScannerErrorCode
 
@@ -549,6 +577,14 @@ These enums represents the different error codes that can be sent from flic2lib,
 * FLICErrorUnpaired
 
 	``The pairing on the Flic button has been lost so the app's pairing data is no longer valid. This typically happens if the Flic is factory reset.``
+
+* FLICErrorUnsupportedOSVersion
+
+	``The manager was unable to complete the task since the device is not running on a supported iOS version.``
+
+* FLICErrorAlreadyForgotten
+
+	``You are trying to use a FLICButton object that has already been forgotten by the manager. Please discard of your references to this object.``
 
 
 ***
