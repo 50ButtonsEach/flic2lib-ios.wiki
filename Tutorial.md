@@ -2,15 +2,20 @@
 
 # iOS Tutorial
 
-You are just a few steps away from having Flic 2 functionality in your iOS app. This tutorial will show you how to implement the basic features of flic2lib starting from a blank Xcode project.
+You are just a few steps away from having Flic 2 functionality in your iOS app. This tutorial will show you how to implement the basic features of flic2lib starting from a blank Xcode project. The framework is distributed as an XCFramework bundle, which means that it will, by default, run on both device and simulator targets. 
 
 ## Set up Xcode
 
-1. Import the <code>flic2lib.framework</code> file to your project, either by drag-and-dropping the framework file into the project browser, or by manually adding it under `Settings` -&gt; `General` -&gt; `Frameworks, Libraries, and Embedded Content`.
+1. Place the downloaded `flic2lib.xcframework` folder somewhere on you computer, preferably in your project's folder structure.
+
+2. Drag-and-drop the whole `flic2lib.xcframework` folder from your finder window to the `Frameworks, Libraries, and Embedded Content` section under
+the `General` tab of your application's target setting. 
 	
-	Make sure that <code>flic2lib.framework</code> is listed as *Embed & Sign*:
+	Ensure that `flic2lib.xcframework` is listed as *Embed & Sign*:
 	
-	![Libraries and Embedded Content](https://user-images.githubusercontent.com/2717016/71967618-e666aa00-3203-11ea-857a-c6969360a558.png)
+	<img width="480" alt="Frameworks, Libraries and Embedded Content" src="https://user-images.githubusercontent.com/2717016/78569793-682a9b80-7824-11ea-98f9-ca0ee03ae0f3.png">
+	
+	Doing this should automatically add the xcframework to `Link Binary With Libraries` under the Build Phases tab.
 
 2. Under `Project Settings` -&gt; `Build Settings`, set the flag `Allow Non-modular includes in Framework Modules` to **Yes**:
 	
@@ -32,14 +37,12 @@ You are just a few steps away from having Flic 2 functionality in your iOS app. 
 	
 	![Plist Values](https://user-images.githubusercontent.com/2717016/70518156-27529c80-1b3a-11ea-86b1-65f75c705d66.png)
 
-5. _(Optional)_ If you wish to run the framework in the iOS simulator, please read the [Simulator Support](https://github.com/50ButtonsEach/flic2lib-ios/wiki/Simulator-Support) document.
-
 ## Objective-C Code
 
-1. Import `flic2lib/flic2lib.h` wherever it suits your application the best. In this case we will just add it to the view controller implementation file. We also went ahead and added both of the Button and Manager delegate protocols.
+1. Import the xcframework module by addinng `@ import flic2lib;` wherever it suits your application the best. If you are using Swift, then type `@import flic2lib` instead. In this case we will just add it to the view controller implementation file. We also went ahead and added both of the Button and Manager delegate protocols.
 	
 	```objc
-	#import <flic2lib/flic2lib.h>
+	@ import flic2lib;
 	
 	@interface ViewController () <FLICButtonDelegate, FLICManagerDelegate>
 	
