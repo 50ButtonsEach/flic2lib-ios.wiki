@@ -2,6 +2,10 @@
 
 # Simulator Support
 
+**Note:** As of `April 6th, 2020`, these instructions are no longer valid. The new XCFramework bundle will run in the simulator by default, no configuration needed.
+
+***
+
 The `flic2lib.framework` itself does not contain slices (binaries) for x86 and i386 (iOS Simulator). The reason for this is that Apple does not allow frameworks to be submitted to App Store if they contain such slices (so called Fat Binaries). This means that if we were to include those slices to the framework then they would have to be removed again before App Store submission by adding a build script to the project's Build Phases.
 
 Instead of forcing all our users to do this, we opted to use a different approach. In this repository you will find a folder called `simulator`. This folder contains two files, `FLICManagerSimulator.m` and `FLICButtonSimulator.m`. 
