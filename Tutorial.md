@@ -151,9 +151,11 @@ the `General` tab of your application's target setting.
 		NSLog(@"Did disconnect Flic: %@", button.name);
 	}
 	
-	- (void)button:(FLICButton *)button didReceiveButtonClick:(BOOL)queued age:(NSInteger)age;
+	- (void)button:(FLICButton *)button didReceiveButtonEvent:(FLICButtonEvent *)event;
 	{
-		NSLog(@"Flic: %@ was clicked", button.name);
+		[buttonEvent isButtonDown:^(uint8_t buttonNumber) {
+			NSLog(@"Button was pushed: %@", button.name);
+		}];
 	}
 	```
 
