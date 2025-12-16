@@ -194,13 +194,20 @@ error &nbsp;&nbsp;&nbsp;&nbsp;This error lets you know the reason for the discon
 
 ### Optional Methods
 
+```objc
+- (void)button:(FLICButton *)button didReceiveButtonEvent:(FLICButtonEvent *)event;
+```
+A receiver for all push related events. This method is required to receive Flic Duo events.
+
+* button – The FLICButton instance that the event originated from.
+* event – Information about the event.
 
 ```objc
 - (void)button:(FLICButton *)button didReceiveButtonDown:(BOOL)queued age:(NSInteger)age;
 ```
 
-* button &nbsp;&nbsp;&nbsp;&nbsp;The FLICButton instance that the event originated from.
-* queued &nbsp;&nbsp;&nbsp;&nbsp;Whether the event is a queued event that happened before the Flic connected or if it is a real time event.
+* button – The FLICButton instance that the event originated from.
+* queued – Whether the event is a queued event that happened before the Flic connected or if it is a real time event.
 * age &nbsp;&nbsp;&nbsp;&nbsp;If the event was queued, then this will let you know the age of the event rounded to the nearest second.
 
 &nbsp;&nbsp;&nbsp;&nbsp;The Flic registered a button down event.
